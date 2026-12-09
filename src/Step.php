@@ -6,8 +6,10 @@ namespace Laminas\Validator;
 
 use Laminas\Translator\TranslatorInterface;
 
+use function explode;
 use function floor;
 use function is_numeric;
+use function max;
 use function round;
 use function strlen;
 use function strpos;
@@ -112,11 +114,16 @@ final class Step extends AbstractValidator
 
     private function getPrecision(float $float): int
     {
-        $position = strpos((string) $float, '.');
-        $segment  = $position === false
-            ? null
-            : substr((string) $float, $position + 1);
+        // Small and large floats are cast to scientific notation, e.g. "1.0E-5"
+        $parts    = explode('E', (string) $float);
+        $mantissa = $parts[0];
+        $exponent = (int) ($parts[1] ?? 0);
 
-        return $segment !== null ? strlen($segment) : 0;
+        $position = strpos($mantissa, '.');
+        $decimals = $position === false
+            ? 0
+            : strlen(substr($mantissa, $position + 1));
+
+        return max(0, $decimals - $exponent);
     }
 }
