@@ -182,6 +182,33 @@ final class StepTest extends TestCase
     }
 
     /**
+     * @psalm-return array<string, array{0: float, 1: float, 2: bool}>
+     */
+    public static function scientificNotationValues(): array
+    {
+        return [
+            'small-step-first-step'      => [0.00001, 0.00001, true],
+            'small-step-third-step'      => [0.00001, 0.00003, true],
+            'small-step-between-steps'   => [0.00001, 0.000035, false],
+            'small-step-fine-grained'    => [0.00005, 0.00007, false],
+            'hundredth-step-small-value' => [0.01, 0.00001, false],
+            'large-step-second-step'     => [1e20, 2e20, true],
+            'large-step-between-steps'   => [1e20, 2.5e20, false],
+        ];
+    }
+
+    #[DataProvider('scientificNotationValues')]
+    public function testValuesInScientificNotation(float $step, float $value, bool $expected): void
+    {
+        $validator = new Step([
+            'baseValue' => 0,
+            'step'      => $step,
+        ]);
+
+        self::assertSame($expected, $validator->isValid($value));
+    }
+
+    /**
      * Ensures that getMessages() returns expected default value
      */
     public function testGetMessages(): void
