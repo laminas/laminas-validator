@@ -11,6 +11,7 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
 use function array_key_exists;
+use function array_keys;
 use function implode;
 use function ini_get;
 use function ini_set;
