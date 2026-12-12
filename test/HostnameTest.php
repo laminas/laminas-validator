@@ -11,6 +11,7 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
 use function array_key_exists;
+use function array_keys;
 use function implode;
 use function ini_get;
 use function ini_set;
@@ -377,6 +378,27 @@ final class HostnameTest extends TestCase
             ['xn--brger-x45d2va.com', false],
             ['xn--bürger.com', false],
             ['xn--', false],
+        ];
+    }
+
+    #[DataProvider('truncatedPunycodeDataProvider')]
+    public function testTruncatedPunycodeCannotBeDecoded(string $input): void
+    {
+        self::assertFalse($this->validator->isValid($input));
+        self::assertSame([Hostname::CANNOT_DECODE_PUNYCODE], array_keys($this->validator->getMessages()));
+    }
+
+    /**
+     * The input ends in the middle of a variable-length integer
+     *
+     * @psalm-return array<array-key, array{0: string}>
+     */
+    public static function truncatedPunycodeDataProvider(): array
+    {
+        return [
+            ['xn--brger-k.com'],
+            ['xn--mnchen-3.de'],
+            ['xn--bcher-kv.de'],
         ];
     }
 
