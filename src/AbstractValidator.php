@@ -392,8 +392,10 @@ abstract class AbstractValidator implements
             $messageKey = current($keys);
         }
 
-        /** @psalm-var string|array|object $value */
-        $value ??= $this->value;
+        if ($value === null) {
+            /** @psalm-var string|array|object $value */
+            $value = $this->value;
+        }
 
         $message = $this->createMessage($messageKey, $value);
         if (! is_string($message)) {
