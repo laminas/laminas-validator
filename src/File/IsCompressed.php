@@ -73,9 +73,7 @@ class IsCompressed extends MimeType
             $options = ArrayUtils::iteratorToArray($options);
         }
 
-        if ($options === null) {
-            $options = [];
-        }
+        $options ??= [];
 
         parent::__construct($options);
 

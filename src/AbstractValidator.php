@@ -392,10 +392,8 @@ abstract class AbstractValidator implements
             $messageKey = current($keys);
         }
 
-        if ($value === null) {
-            /** @psalm-var string|array|object $value */
-            $value = $this->value;
-        }
+        /** @psalm-var string|array|object $value */
+        $value ??= $this->value;
 
         $message = $this->createMessage($messageKey, $value);
         if (! is_string($message)) {
@@ -481,9 +479,7 @@ abstract class AbstractValidator implements
             return null;
         }
 
-        if (null === $this->abstractOptions['translator']) {
-            $this->abstractOptions['translator'] = self::getDefaultTranslator();
-        }
+        $this->abstractOptions['translator'] ??= self::getDefaultTranslator();
 
         return $this->abstractOptions['translator'];
     }
