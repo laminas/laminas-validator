@@ -273,10 +273,8 @@ class Iban extends AbstractValidator
         $value = str_replace(' ', '', strtoupper($value));
         $this->setValue($value);
 
-        $countryCode = $this->getCountryCode();
-        if ($countryCode === null) {
-            $countryCode = substr($value, 0, 2);
-        }
+        $countryCode   = $this->getCountryCode();
+        $countryCode ??= substr($value, 0, 2);
 
         if (! array_key_exists($countryCode, static::$ibanRegex)) {
             $this->setValue($countryCode);

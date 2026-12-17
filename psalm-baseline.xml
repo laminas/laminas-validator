@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="5.25.0@01a8eb06b9e9cc6cfb6a320bf9fb14331919d505">
+<files psalm-version="5.26.1@d747f6500b38ac4f7dfc5edbcae6e4b637d7add0">
   <file src="bin/update_hostname_validator.php">
     <MissingClosureParamType>
       <code><![CDATA[$domain]]></code>
@@ -44,7 +44,6 @@
       <code><![CDATA[setTranslatorTextDomain]]></code>
     </DeprecatedMethod>
     <DeprecatedProperty>
-      <code><![CDATA[$this->abstractOptions]]></code>
       <code><![CDATA[$this->abstractOptions]]></code>
       <code><![CDATA[$this->abstractOptions]]></code>
       <code><![CDATA[$this->abstractOptions]]></code>
@@ -695,6 +694,12 @@
       <code><![CDATA[getFormat]]></code>
       <code><![CDATA[isStrict]]></code>
     </DeprecatedMethod>
+    <MissingClassConstType>
+      <code><![CDATA[FALSEFORMAT  = 'dateFalseFormat']]></code>
+      <code><![CDATA[FORMAT_DEFAULT = 'Y-m-d']]></code>
+      <code><![CDATA[INVALID      = 'dateInvalid']]></code>
+      <code><![CDATA[INVALID_DATE = 'dateInvalidDate']]></code>
+    </MissingClassConstType>
     <MixedArgumentTypeCoercion>
       <code><![CDATA[$value]]></code>
     </MixedArgumentTypeCoercion>
@@ -751,6 +756,10 @@
       <code><![CDATA[$this]]></code>
       <code><![CDATA[$this]]></code>
     </LessSpecificReturnStatement>
+    <MissingClassConstType>
+      <code><![CDATA[ERROR_NO_RECORD_FOUND = 'noRecordFound']]></code>
+      <code><![CDATA[ERROR_RECORD_FOUND    = 'recordFound']]></code>
+    </MissingClassConstType>
     <MixedArgument>
       <code><![CDATA[$options['adapter']]]></code>
       <code><![CDATA[$options['exclude']]]></code>
@@ -1159,6 +1168,9 @@
     <InvalidReturnStatement>
       <code><![CDATA[$directory]]></code>
     </InvalidReturnStatement>
+    <MissingClassConstType>
+      <code><![CDATA[DOES_NOT_EXIST = 'fileExistsDoesNotExist']]></code>
+    </MissingClassConstType>
     <MixedArgument>
       <code><![CDATA[$fileInfo['file']]]></code>
     </MixedArgument>
@@ -1203,6 +1215,10 @@
     <DeprecatedTrait>
       <code><![CDATA[FileInformationTrait]]></code>
     </DeprecatedTrait>
+    <MissingClassConstType>
+      <code><![CDATA[FALSE_EXTENSION = 'fileExtensionFalse']]></code>
+      <code><![CDATA[NOT_FOUND       = 'fileExtensionNotFound']]></code>
+    </MissingClassConstType>
     <MixedArgument>
       <code><![CDATA[$ext]]></code>
       <code><![CDATA[$fileInfo['file']]]></code>
@@ -1352,6 +1368,11 @@
         'hash'      => null,
     ]]]></code>
     </InvalidPropertyAssignmentValue>
+    <MissingClassConstType>
+      <code><![CDATA[DOES_NOT_MATCH = 'fileHashDoesNotMatch']]></code>
+      <code><![CDATA[NOT_DETECTED   = 'fileHashHashNotDetected']]></code>
+      <code><![CDATA[NOT_FOUND      = 'fileHashNotFound']]></code>
+    </MissingClassConstType>
     <MixedArgument>
       <code><![CDATA[$algorithm]]></code>
       <code><![CDATA[$fileInfo['file']]]></code>
@@ -1577,6 +1598,11 @@
                     continue;
                 }]]></code>
     </InvalidCatch>
+    <MissingClassConstType>
+      <code><![CDATA[FALSE_TYPE   = 'fileMimeTypeFalse']]></code>
+      <code><![CDATA[NOT_DETECTED = 'fileMimeTypeNotDetected']]></code>
+      <code><![CDATA[NOT_READABLE = 'fileMimeTypeNotReadable']]></code>
+    </MissingClassConstType>
     <MixedArgument>
       <code><![CDATA[$fileInfo['file']]]></code>
       <code><![CDATA[$fileInfo['file']]]></code>
@@ -1723,6 +1749,11 @@
       <code><![CDATA[$this->toByteString($size)]]></code>
       <code><![CDATA[$this->toByteString($size)]]></code>
     </InvalidPropertyAssignmentValue>
+    <MissingClassConstType>
+      <code><![CDATA[NOT_FOUND = 'fileSizeNotFound']]></code>
+      <code><![CDATA[TOO_BIG   = 'fileSizeTooBig']]></code>
+      <code><![CDATA[TOO_SMALL = 'fileSizeTooSmall']]></code>
+    </MissingClassConstType>
     <MixedArgument>
       <code><![CDATA[$fileInfo['file']]]></code>
       <code><![CDATA[$fileInfo['file']]]></code>
@@ -3934,6 +3965,8 @@
     </PossiblyUndefinedVariable>
     <PossiblyUnusedMethod>
       <code><![CDATA[basicDataProvider]]></code>
+      <code><![CDATA[bizHostnamesProvider]]></code>
+      <code><![CDATA[cnHostnamesProvider]]></code>
       <code><![CDATA[combinationDataProvider]]></code>
       <code><![CDATA[dashesDataProvider]]></code>
       <code><![CDATA[differentIconvEncodingDataProvider]]></code>
@@ -3951,8 +3984,6 @@
       <code><![CDATA[trailingDotDataProvider]]></code>
       <code><![CDATA[uriDataProvider]]></code>
       <code><![CDATA[validTLDHostnames]]></code>
-      <code><![CDATA[cnHostnamesProvider]]></code>
-      <code><![CDATA[bizHostnamesProvider]]></code>
     </PossiblyUnusedMethod>
   </file>
   <file src="test/IbanTest.php">

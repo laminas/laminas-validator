@@ -24,7 +24,7 @@ class BusinessIdentifierCode extends AbstractValidator
     /**
      * @see https://www.bundesbank.de/resource/blob/749660/d2c6e00664251b4d83483c229e084e44/mL/technische-spezifikationen-scc-anhang-112018-data.pdf (page 39)
      */
-    private const REGEX_BIC = '/^[a-z]{4}(?<country>[a-z]{2})[a-z2-9][a-np-z0-9]([0-9a-z]{3})?$/i';
+    private const string REGEX_BIC = '/^[a-z]{4}(?<country>[a-z]{2})[a-z2-9][a-np-z0-9]([0-9a-z]{3})?$/i';
 
     /**
      * List of all country codes defined by ISO 3166-1 alpha-2
@@ -33,7 +33,7 @@ class BusinessIdentifierCode extends AbstractValidator
      *
      * @var string[]
      */
-    private const ISO_COUNTRIES = [
+    private const array ISO_COUNTRIES = [
         'AD',
         'AE',
         'AF',
@@ -293,7 +293,7 @@ class BusinessIdentifierCode extends AbstractValidator
      *
      * @var string
      */
-    private const KOSOVO_EXCEPTION = 'XK';
+    private const string KOSOVO_EXCEPTION = 'XK';
 
     /** {@inheritDoc} */
     public function isValid($value): bool

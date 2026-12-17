@@ -1850,9 +1850,7 @@ class Hostname extends AbstractValidator
      */
     public function setIpValidator(?Ip $ipValidator = null)
     {
-        if ($ipValidator === null) {
-            $ipValidator = new Ip();
-        }
+        $ipValidator ??= new Ip();
 
         $this->options['ipValidator'] = $ipValidator;
         return $this;

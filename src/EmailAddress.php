@@ -158,9 +158,7 @@ class EmailAddress extends AbstractValidator
      */
     public function getHostnameValidator()
     {
-        if (! isset($this->options['hostnameValidator'])) {
-            $this->options['hostnameValidator'] = new Hostname($this->getAllow());
-        }
+        $this->options['hostnameValidator'] ??= new Hostname($this->getAllow());
 
         return $this->options['hostnameValidator'];
     }

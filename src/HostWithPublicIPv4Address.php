@@ -27,7 +27,7 @@ final class HostWithPublicIPv4Address extends AbstractValidator
      * @link https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry.xhtml
      * @link https://en.wikipedia.org/wiki/Reserved_IP_addresses
      */
-    private const RESERVED_CIDR = [
+    private const array RESERVED_CIDR = [
         '0.0.0.0/8',
         '0.0.0.0/32',
         '10.0.0.0/8',

@@ -481,9 +481,7 @@ abstract class AbstractValidator implements
             return null;
         }
 
-        if (null === $this->abstractOptions['translator']) {
-            $this->abstractOptions['translator'] = self::getDefaultTranslator();
-        }
+        $this->abstractOptions['translator'] ??= self::getDefaultTranslator();
 
         return $this->abstractOptions['translator'];
     }

@@ -67,9 +67,7 @@ class Barcode extends AbstractValidator
             $options = ArrayUtils::iteratorToArray($options);
         }
 
-        if ($options === null) {
-            $options = [];
-        }
+        $options ??= [];
 
         if (is_string($options) || $options instanceof AdapterInterface) {
             $options = ['adapter' => $options];
