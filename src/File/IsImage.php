@@ -13,14 +13,14 @@ use Laminas\Validator\Exception\InvalidArgumentException;
  */
 final class IsImage extends MimeType
 {
-    public const FALSE_TYPE   = 'fileIsImageFalseType';
-    public const NOT_DETECTED = 'fileIsImageNotDetected';
-    public const NOT_READABLE = 'fileIsImageNotReadable';
+    public const string FALSE_TYPE   = 'fileIsImageFalseType';
+    public const string NOT_DETECTED = 'fileIsImageNotDetected';
+    public const string NOT_READABLE = 'fileIsImageNotReadable';
 
     /**
      * @link https://www.iana.org/assignments/media-types/media-types.xhtml#image
      */
-    private const DEFAULT_TYPES = [
+    private const array DEFAULT_TYPES = [
         'application/cdf',
         'application/dicom',
         'application/fractals',
@@ -34,6 +34,7 @@ final class IsImage extends MimeType
         'application/x-koan',
         'application/x-portable-anymap',
         'application/x-world-x-3dmf',
+        'image/avif',
         'image/bmp',
         'image/c',
         'image/cgm',
@@ -45,6 +46,7 @@ final class IsImage extends MimeType
         'image/jpm',
         'image/jpx',
         'image/jp2',
+        'image/jxl',
         'image/naplps',
         'image/pjpeg',
         'image/png',

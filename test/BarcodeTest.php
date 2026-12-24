@@ -65,7 +65,7 @@ final class BarcodeTest extends TestCase
     public function testNonStringValidation(): void
     {
         $barcode = new Barcode(['adapter' => Barcode\Upca::class]);
-        self::assertFalse($barcode->isValid(106510000.4327));
+        self::assertFalse($barcode->isValid(106_510_000.4327));
         self::assertArrayHasKey(Barcode::INVALID, $barcode->getMessages());
 
         self::assertFalse($barcode->isValid(['065100004327']));
@@ -516,6 +516,8 @@ final class BarcodeTest extends TestCase
         // Set C weighs each digit pair once. 12, 34, 56 check as symbol 44, the character L.
         self::assertTrue($barcode->isValid('‰123456LŠ'));
         self::assertFalse($barcode->isValid('‰123456MŠ'));
+        // Set C must reject an incomplete digit pair, even with a valid checksum.
+        self::assertFalse($barcode->isValid("‰12345\x81Š"));
 
         $barcode = new Barcode([
             'adapter'     => Barcode\Code128::class,

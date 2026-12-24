@@ -13,9 +13,9 @@ use function is_string;
 use function ord;
 use function strlen;
 
-final class Code128 implements AdapterInterface
+final readonly class Code128 implements AdapterInterface
 {
-    private readonly StringWrapperInterface $utf8StringWrapper;
+    private StringWrapperInterface $utf8StringWrapper;
 
     public function __construct()
     {
@@ -55,7 +55,9 @@ final class Code128 implements AdapterInterface
         // process barcode
         while ($value !== '' && $value !== false) {
             $char = $strWrapper->substr($value, 0, 1);
-            assert(is_string($char));
+            if (! is_string($char)) {
+                return false;
+            }
 
             switch ($char) {
                 // Function definition
