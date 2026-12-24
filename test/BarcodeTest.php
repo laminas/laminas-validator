@@ -513,6 +513,11 @@ final class BarcodeTest extends TestCase
 
         self::assertTrue($barcode->isValid('ˆCODE128:Š'));
         self::assertTrue($barcode->isValid('‡01231[Š'));
+        // Set C weighs each digit pair once. 12, 34, 56 check as symbol 44, the character L.
+        self::assertTrue($barcode->isValid('‰123456LŠ'));
+        self::assertFalse($barcode->isValid('‰123456MŠ'));
+        // Set C must reject an incomplete digit pair, even with a valid checksum.
+        self::assertFalse($barcode->isValid("‰12345\x81Š"));
 
         $barcode = new Barcode([
             'adapter'     => Barcode\Code128::class,
